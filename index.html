@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fauzan Akbar | Portofolio Desain Grafis</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <style>
+      /* CSS Internal Lengkap */
+
+      /* 1. Pengaturan Dasar & Variabel Warna */
+      :root {
+        --primary-pink: #ff69b4;
+        --soft-pink: #ff85c1;
+        --dark-bg: #121212;
+        --card-bg: #1a1a1a;
+        --light-text: #f0f0f0;
+        --secondary-text: #a0a0a0;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background-color: var(--dark-bg);
+        color: var(--light-text);
+        font-family: "Poppins", sans-serif;
+        cursor: none;
+        /* Transisi mulus untuk perubahan warna background dan teks */
+        transition: background-color 0.8s ease-in-out, color 0.8s ease-in-out;
+      }
+
+      /* PENGEMBANGAN: Preloader */
+      #preloader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: var(--dark-bg);
+        z-index: 10000;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: opacity 0.3s ease;
+      }
+      .spinner {
+        width: 50px;
+        height: 50px;
+        border: 5px solid var(--card-bg);
+        border-top: 5px solid var(--primary-pink);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* 2. Kursor Interaktif & Canvas */
+      .cursor-glow {
+        position: fixed;
+        left: 0;
+        top: 0;
+        pointer-events: none;
+        z-index: 9999;
+      }
+
+      /* Canvas untuk animasi background shapes */
+      #shape-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1; /* Penting! Agar berada di belakang konten */
+        pointer-events: none;
+      }
+
+      /* 3. Layout & Kontainer Utama */
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      section {
+        padding: 6rem 0;
+        overflow-x: hidden;
+      }
+
+      /* 4. Header & Navigasi */
+      header {
+        position: fixed;
+        width: 100%;
+        top: 0;
+        background-color: rgba(18, 18, 18, 0.8);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 70px;
+        padding: 0 2rem;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--primary-pink);
+        text-decoration: none;
+      }
+
+      .nav-links {
+        list-style: none;
+        display: flex;
+        gap: 2.5rem;
+      }
+
+      .nav-links a {
+        color: var(--light-text);
+        text-decoration: none;
+        font-weight: 400;
+        position: relative;
+        padding-bottom: 5px;
+        transition: color 0.3s ease;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background-color: var(--primary-pink);
+        transform: scaleX(0);
+        transform-origin: bottom right;
+        transition: transform 0.3s ease-out;
+      }
+
+      .nav-links a:hover {
+        color: var(--primary-pink);
+      }
+
+      .nav-links a:hover::after {
+        transform: scaleX(1);
+        transform-origin: bottom left;
+      }
+
+      .hamburger {
+        display: none;
+        cursor: pointer;
+      }
+
+      .bar {
+        display: block;
+        width: 25px;
+        height: 3px;
+        margin: 5px auto;
+        background-color: var(--light-text);
+        transition: all 0.3s ease-in-out;
+      }
+
+      /* 5. Hero Section */
+      #hero {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+      }
+
+      #hero h1 {
+        font-size: 4.5rem;
+        margin-bottom: 0.5rem;
+        font-weight: 700;
+      }
+
+      @keyframes glow {
+        0%,
+        100% {
+          text-shadow: 0 0 5px var(--soft-pink), 0 0 10px var(--soft-pink);
+        }
+        50% {
+          text-shadow: 0 0 20px var(--primary-pink),
+            0 0 30px var(--primary-pink);
+        }
+      }
+
+      #hero h1 span {
+        color: var(--primary-pink);
+        animation: glow 3s ease-in-out infinite;
+      }
+
+      #hero p {
+        font-size: 1.5rem;
+        color: var(--secondary-text);
+        font-weight: 300;
+      }
+
+      /* 6. Judul Section Umum */
+      .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 4rem;
+        font-weight: 600;
+        transition: color 0.8s ease-in-out;
+      }
+
+      .section-title::after {
+        content: "";
+        display: block;
+        width: 60px;
+        height: 4px;
+        background-color: var(--primary-pink);
+        margin: 0.5rem auto 0;
+        border-radius: 2px;
+      }
+
+      /* 7. About Section */
+      .about-content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4rem;
+      }
+
+      .about-image {
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 5px solid var(--dark-bg);
+        box-shadow: 0 0 25px var(--primary-pink);
+      }
+
+      .about-text {
+        flex: 1;
+        max-width: 500px;
+      }
+
+      .about-text h3 {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+        font-weight: 600;
+        transition: color 0.8s ease-in-out;
+      }
+
+      .about-text p {
+        line-height: 1.8;
+        color: var(--secondary-text);
+      }
+
+      /* 8. Tools Section */
+      .tools-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.5rem;
+      }
+
+      .tool-card {
+        background-color: var(--card-bg);
+        border-radius: 8px;
+        padding: 1.5rem 2rem;
+        border: 1px solid #2a2a2a;
+        transition: transform 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        font-size: 1.1rem;
+        font-weight: 500;
+      }
+
+      .tool-card i {
+        font-size: 1.5rem;
+        color: var(--secondary-text);
+        transition: color 0.3s ease;
+      }
+
+      .tool-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 0 15px rgba(255, 105, 180, 0.2);
+        color: var(--primary-pink);
+      }
+
+      .tool-card:hover i {
+        color: var(--primary-pink);
+      }
+
+      /* 9. Portfolio Section */
+      .portfolio-category-wrapper {
+        margin-bottom: 5rem; /* Jarak antar grup kategori */
+      }
+
+      .category-subtitle {
+        font-size: 2.2rem;
+        font-weight: 600;
+        margin-bottom: 2.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 3px solid var(--primary-pink);
+        display: inline-block; /* Agar border hanya selebar teks */
+        transition: color 0.8s ease-in-out;
+      }
+
+      .portfolio-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .portfolio-item {
+        position: relative;
+        overflow: hidden;
+        border-radius: 8px;
+        background-color: var(--card-bg);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        cursor: pointer;
+        transition: all 0.5s ease;
+      }
+
+      .portfolio-item:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(255, 105, 180, 0.2);
+      }
+
+      .portfolio-item img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+      }
+
+      .portfolio-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.95), transparent);
+        color: var(--light-text);
+        display: flex;
+        align-items: flex-end;
+        padding: 1.5rem;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+      }
+
+      .portfolio-item:hover .portfolio-overlay {
+        opacity: 1;
+      }
+
+      .portfolio-overlay h3 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        transform: translateY(20px);
+        transition: transform 0.4s 0.1s ease;
+      }
+
+      .portfolio-item:hover .portfolio-overlay h3 {
+        transform: translateY(0);
+      }
+
+      /* Style untuk Modal/Lightbox */
+      #portfolio-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.9);
+        z-index: 1001;
+        display: none;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      #portfolio-modal.show {
+        display: flex;
+        opacity: 1;
+      }
+      .modal-content {
+        background-color: var(--card-bg);
+        border-radius: 8px;
+        padding: 2rem;
+        max-width: 800px;
+        width: 100%;
+        max-height: 90vh;
+        overflow-y: auto;
+        position: relative;
+        transform: scale(0.9);
+        transition: transform 0.3s ease;
+      }
+      #portfolio-modal.show .modal-content {
+        transform: scale(1);
+      }
+
+      #modal-close {
+        position: absolute;
+        top: 1rem;
+        right: 1.5rem;
+        font-size: 2rem;
+        color: var(--light-text);
+        cursor: pointer;
+        transition: color 0.3s ease, transform 0.3s ease;
+      }
+      #modal-close:hover {
+        color: var(--primary-pink);
+        transform: rotate(90deg);
+      }
+
+      #modal-img {
+        width: 100%;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+      }
+      #modal-title {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+        color: var(--primary-pink);
+      }
+      #modal-description {
+        color: var(--secondary-text);
+        line-height: 1.7;
+      }
+
+      /* 10. Contact Section */
+      #contact .contact-content {
+        text-align: center;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      #contact p {
+        margin-bottom: 2rem;
+        color: var(--secondary-text);
+      }
+
+      .contact-button {
+        display: inline-block;
+        background-color: var(--primary-pink);
+        color: var(--dark-bg);
+        padding: 1rem 2.5rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: background-color 0.3s ease, transform 0.2s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .contact-button:hover {
+        background-color: var(--soft-pink);
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(255, 105, 180, 0.3);
+      }
+
+      /* 11. Footer */
+      footer {
+        text-align: center;
+        padding: 2rem 0;
+        margin-top: 2rem;
+        border-top: 1px solid #222;
+        color: var(--secondary-text);
+      }
+
+      /* 12. Animasi Scroll */
+      .reveal {
+        opacity: 0;
+        transform: translateY(50px);
+        transition: opacity 1s ease, transform 1s ease;
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Tombol Back to Top */
+      #back-to-top-btn {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 50px;
+        height: 50px;
+        background-color: var(--primary-pink);
+        color: var(--dark-bg);
+        border: none;
+        border-radius: 50%;
+        font-size: 1.5rem;
+        cursor: pointer;
+        z-index: 999;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(20px);
+        transition: all 0.3s ease;
+      }
+      #back-to-top-btn.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+      #back-to-top-btn:hover {
+        background-color: var(--soft-pink);
+        transform: scale(1.1);
+      }
+
+      /* 13. Media Queries untuk Responsivitas */
+      @media (max-width: 768px) {
+        .hamburger {
+          display: block;
+        }
+        .hamburger.active .bar:nth-child(2) {
+          opacity: 0;
+        }
+        .hamburger.active .bar:nth-child(1) {
+          transform: translateY(8px) rotate(45deg);
+        }
+        .hamburger.active .bar:nth-child(3) {
+          transform: translateY(-8px) rotate(-45deg);
+        }
+
+        .nav-links {
+          position: fixed;
+          left: -100%;
+          top: 70px;
+          flex-direction: column;
+          background-color: var(--dark-bg);
+          width: 100%;
+          height: calc(100vh - 70px);
+          text-align: center;
+          transition: left 0.3s ease;
+          gap: 0;
+        }
+
+        .nav-links li {
+          width: 100%;
+        }
+
+        .nav-links a {
+          padding: 1.5rem 0;
+          display: block;
+          width: 100%;
+        }
+
+        .nav-links.active {
+          left: 0;
+        }
+
+        #hero h1 {
+          font-size: 2.5rem;
+        }
+        #hero p {
+          font-size: 1.1rem;
+        }
+        .section-title {
+          font-size: 2rem;
+        }
+        .category-subtitle {
+          font-size: 1.8rem;
+        }
+
+        .about-content {
+          flex-direction: column;
+          gap: 2rem;
+        }
+        .about-image {
+          width: 200px;
+          height: 200px;
+        }
+        .about-text {
+          text-align: center;
+        }
+
+        .portfolio-grid {
+          grid-template-columns: 1fr; /* 1 kolom di mobile */
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="preloader">
+      <div class="spinner"></div>
+    </div>
+
+    <canvas class="cursor-glow" id="cursor-canvas"></canvas>
+    <canvas id="shape-canvas"></canvas>
+
+    <header>
+      <nav class="container">
+        <a href="#hero" class="logo">Fauzan Akbar</a>
+        <ul class="nav-links">
+          <li><a href="#about">Tentang</a></li>
+          <li><a href="#tools">Tools</a></li>
+          <li><a href="#portfolio">Karya</a></li>
+          <li><a href="#contact">Kontak</a></li>
+        </ul>
+        <div class="hamburger">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section id="hero">
+        <div class="container reveal">
+          <h1><span>Desainer Grafis | Vidio Editor</span></h1>
+          <p>HALOOOOOOO</p>
+        </div>
+      </section>
+
+      <section id="about" class="container reveal">
+        <h2 class="section-title">Tentang Saya</h2>
+        <div class="about-content">
+          <img
+            src="pp.jpeg"
+            alt="Foto profil Fauzan Akbar"
+            class="about-image"
+          />
+          <div class="about-text">
+            <h3>Kreativitas Bertemu Fungsi.</h3>
+            <p>
+              Halo! Saya Fauzan Akbar seorang Mahasiswa semester 4 jurusan
+              Sistem Informasi di Universitas Muhammadiyah Sumatera Utara. Saya
+              memiliki ketertarikan besar dalam dunia desainer grafis dengan
+              hasrat untuk menciptakan visual yang menarik dan komunikasi yang
+              efektif melalui desain. Dengan pengalaman di bidang sosial media,
+              editing vidio saya siap membantu proyek Anda bersinar.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="tools" class="container reveal">
+        <h2 class="section-title">Tools I Use</h2>
+        <div class="tools-grid">
+          <div class="tool-card">
+            <i class="fa-solid fa-pen-ruler"></i> Adobe Photoshop
+          </div>
+          <div class="tool-card">
+            <i class="fa-solid fa-vector-square"></i> Adobe Illustrator
+          </div>
+          <div class="tool-card"><i class="fa-solid fa-palette"></i> Canva</div>
+          <div class="tool-card">
+            <i class="fa-solid fa-video"></i> Premiere Pro
+          </div>
+          <div class="tool-card">
+            <i class="fa-solid fa-mobile-screen-button"></i> CapCut
+          </div>
+        </div>
+      </section>
+
+      <section id="portfolio" class="container reveal">
+        <h2 class="section-title">Karya Pilihan</h2>
+
+        <div class="portfolio-category-wrapper" data-bg-color="#113F67">
+          <h3 class="category-subtitle">Organisasi</h3>
+          <div class="portfolio-grid">
+            <div
+              class="portfolio-item"
+              data-title="Feed Selamat & Sukses"
+              data-description="Desain feed instagram untuk selamat dan sukses, menggabungkan gambar dan teks untuk memberikan pesan positif kepada pengguna."
+            >
+              <img src="mat2.jpg" alt="Feed Selamat & Sukses" />
+              <div class="portfolio-overlay">
+                <h3>Feed Selamat & Sukses</h3>
+              </div>
+            </div>
+            <div
+              class="portfolio-item"
+              data-title="Coming Soon"
+              data-description="Desain feed instagram coming soon untuk pembukaan pendaftaran peserta insiasi"
+            >
+              <img src="comingsoon.jpg" alt="Coming Soon" />
+              <div class="portfolio-overlay"><h3>Coming Soon</h3></div>
+            </div>
+            <div
+              class="portfolio-item"
+              data-title="Open Recruitment"
+              data-description="Desain feed instagram untuk open recruitment himasi fikti umsu"
+            >
+              <img src="operec_slide_1.jpg" alt="Open Recruitment" />
+              <div class="portfolio-overlay"><h3>Open Recruitment</h3></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="portfolio-category-wrapper" data-bg-color="#0B4C5F">
+          <h3 class="category-subtitle">Personal Project</h3>
+          <div class="portfolio-grid">
+            <div class="portfolio-item" data-title="HTML?" data-description="">
+              <img src="IT CONTENT I.jpg" alt="HTML?" />
+              <div class="portfolio-overlay"><h3>HTML?</h3></div>
+            </div>
+            <div
+              class="portfolio-item"
+              data-title="Tools Android Dev"
+              data-description=""
+            >
+              <img src="IT CONTENT II.jpg" alt="Infografis Keamanan Siber" />
+              <div class="portfolio-overlay"><h3>Tools Android Dev</h3></div>
+            </div>
+            <div
+              class="portfolio-item"
+              data-title="ERD vs Relation Table"
+              data-description="Pengembangan identitas visual lengkap, mulai dari logo, palet warna, hingga tipografi untuk sebuah startup teknologi baru."
+            >
+              <img src="IT CONTENT III.jpg" alt="Branding Startup Teknologi" />
+              <div class="portfolio-overlay">
+                <h3>ERD vs Relation Table</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="portfolio-category-wrapper">
+          <div class="portfolio-grid">
+            <div
+              class="portfolio-item"
+              data-title="Internet"
+              data-description=""
+            >
+              <img src="COMPANY I.jpg" alt="Ilustrasi Karakter Fantasi" />
+              <div class="portfolio-overlay"><h3>Internet</h3></div>
+            </div>
+            <div
+              class="portfolio-item"
+              data-title="Ping rendah"
+              data-description=""
+            >
+              <img src="COMPANY II.jpg" alt="Seri Poster Tipografi" />
+              <div class="portfolio-overlay"><h3>Ping rendah</h3></div>
+            </div>
+            <div
+              class="portfolio-item"
+              data-title="Paket Internet"
+              data-description=""
+            >
+              <img src="COMPANY III.jpg" alt="Desain Stiker Pribadi" />
+              <div class="portfolio-overlay"><h3>Paket Internet</h3></div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="portfolio-category-wrapper"
+          data-bg-color="#D5FFD0"
+          data-text-color="#121212"
+        >
+          <div class="portfolio-grid">
+            <div
+              class="portfolio-item"
+              data-title="Honda NSX"
+              data-description=""
+            >
+              <img src="nsx.jpg" alt="Animasi Logo Diri" />
+              <div class="portfolio-overlay"><h3>Honda NSX</h3></div>
+            </div>
+            <div
+              class="portfolio-item"
+              data-title="Jude Bellingham"
+              data-description=""
+            >
+              <img src="bellingham.jpg" alt="Re-Branding Fiktif" />
+              <div class="portfolio-overlay"><h3>Jude Bellingham</h3></div>
+            </div>
+            <div
+              class="portfolio-item"
+              data-title="Cover Album?"
+              data-description=""
+            >
+              <img src="nba allstar.jpg" alt="Art-Work Musik" />
+              <div class="portfolio-overlay"><h3>Cover Album</h3></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="portfolio-category-wrapper" data-bg-color="#18230F">
+          <div class="portfolio-grid">
+            <div
+              class="portfolio-item"
+              data-title="Best Drink"
+              data-description=""
+            >
+              <img src="AGENCY I.jpg" alt="Ilustrasi Karakter Fantasi" />
+              <div class="portfolio-overlay"><h3>Best Drink</h3></div>
+            </div>
+            <div class="portfolio-item" data-title="Qris" data-description="">
+              <img src="AGENCY II.jpg" alt="Seri Poster Tipografi" />
+              <div class="portfolio-overlay"><h3>Qris</h3></div>
+            </div>
+            <div class="portfolio-item" data-title="Ngopi" data-description="">
+              <img src="AGENCY III.jpg" alt="Desain Stiker Pribadi" />
+              <div class="portfolio-overlay"><h3>Ngopi</h3></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="portfolio-category-wrapper" data-bg-color="#121212">
+          <div class="portfolio-grid">
+            <div
+              class="portfolio-item"
+              data-title="Rezeeee"
+              data-description="Proyek eksplorasi motion graphic."
+            >
+              <img src="reze ig.jpg" alt="Animasi Logo Diri" />
+              <div class="portfolio-overlay"><h3>Reze</h3></div>
+            </div>
+            <div
+              class="portfolio-item"
+              data-title="Haerin"
+              data-description="Studi kasus re-branding."
+            >
+              <img src="Haerrrin.jpg" alt="Re-Branding Fiktif" />
+              <div class="portfolio-overlay"><h3>Haerin</h3></div>
+            </div>
+            <div
+              class="portfolio-item"
+              data-title="Hanni"
+              data-description="Desain sampul album."
+            >
+              <img src="Hanniiii.jpg" alt="Art-Work Musik" />
+              <div class="portfolio-overlay"><h3>Hanni</h3></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="container reveal">
+        <h2 class="section-title">Hubungi Saya</h2>
+        <div class="contact-content">
+          <p>
+            Tertarik untuk berkolaborasi atau punya pertanyaan? Jangan ragu
+            untuk menghubungi saya. Mari kita ciptakan sesuatu yang luar biasa
+            bersama!. Mail to fauzanakbar2694@gmail.com
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <div id="portfolio-modal">
+      <div class="modal-content">
+        <span id="modal-close">&times;</span>
+        <img src="" alt="Gambar Proyek" id="modal-img" />
+        <h3 id="modal-title"></h3>
+        <p id="modal-description"></p>
+      </div>
+    </div>
+
+    <a href="#hero" id="back-to-top-btn"><i class="fas fa-arrow-up"></i></a>
+
+    <footer>
+      <p>&copy; 2025 Fauzan Akbar. Dibuat dengan penuh gairah.</p>
+    </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // === BAGIAN 1: FUNGSI-FUNGSI YANG SUDAH ADA ===
+
+        // 1. Logika Efek Kursor Bercahaya (Tanpa Perubahan)
+        const cursorCanvas = document.getElementById("cursor-canvas");
+        const cursorCtx = cursorCanvas.getContext("2d");
+        let mouse = { x: -200, y: -200 };
+        cursorCanvas.width = window.innerWidth;
+        cursorCanvas.height = window.innerHeight;
+        window.addEventListener("resize", () => {
+          cursorCanvas.width = window.innerWidth;
+          cursorCanvas.height = window.innerHeight;
+        });
+        window.addEventListener("mousemove", (e) => {
+          mouse.x = e.clientX;
+          mouse.y = e.clientY;
+        });
+        function animateCursor() {
+          cursorCtx.clearRect(0, 0, cursorCanvas.width, cursorCanvas.height);
+          const gradient = cursorCtx.createRadialGradient(
+            mouse.x,
+            mouse.y,
+            5,
+            mouse.x,
+            mouse.y,
+            30
+          );
+          gradient.addColorStop(0, "rgba(255, 105, 180, 0.5)");
+          gradient.addColorStop(1, "rgba(255, 105, 180, 0)");
+          cursorCtx.fillStyle = gradient;
+          cursorCtx.beginPath();
+          cursorCtx.arc(mouse.x, mouse.y, 30, 0, Math.PI * 2);
+          cursorCtx.fill();
+          requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        // 2. Logika Hamburger Menu (Tanpa Perubahan)
+        const hamburger = document.querySelector(".hamburger");
+        const navLinks = document.querySelector(".nav-links");
+        hamburger.addEventListener("click", () => {
+          hamburger.classList.toggle("active");
+          navLinks.classList.toggle("active");
+        });
+        document.querySelectorAll(".nav-links li a").forEach((link) => {
+          link.addEventListener("click", () => {
+            hamburger.classList.remove("active");
+            navLinks.classList.remove("active");
+          });
+        });
+
+        // 3. Logika Animasi saat Scroll (Tanpa Perubahan)
+        const revealElements = document.querySelectorAll(".reveal");
+        const observerOptions = { root: null, threshold: 0.1 };
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, observerOptions);
+        revealElements.forEach((el) => revealObserver.observe(el));
+
+        // 4. Logika Preloader (Tanpa Perubahan)
+        const preloader = document.getElementById("preloader");
+        window.addEventListener("load", () => {
+          preloader.style.opacity = "0";
+          setTimeout(() => {
+            preloader.style.display = "none";
+          }, 300); // Tunggu animasi fade out selesai
+        });
+
+        // 5. Logika Modal/Lightbox Portofolio (Tanpa Perubahan)
+        const modal = document.getElementById("portfolio-modal");
+        const modalImg = document.getElementById("modal-img");
+        const modalTitle = document.getElementById("modal-title");
+        const modalDescription = document.getElementById("modal-description");
+        const closeModalBtn = document.getElementById("modal-close");
+        const portfolioItems = document.querySelectorAll(".portfolio-item");
+
+        portfolioItems.forEach((item) => {
+          item.addEventListener("click", () => {
+            const imgSrc = item.querySelector("img").src;
+            const title = item.getAttribute("data-title");
+            const description = item.getAttribute("data-description");
+            modalImg.src = imgSrc;
+            modalTitle.textContent = title;
+            modalDescription.textContent = description;
+            modal.classList.add("show");
+          });
+        });
+        const closeTheModal = () => {
+          modal.classList.remove("show");
+        };
+        closeModalBtn.addEventListener("click", closeTheModal);
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) {
+            closeTheModal();
+          }
+        });
+
+        // 6. Logika Tombol "Back to Top" (Tanpa Perubahan)
+        const backToTopBtn = document.getElementById("back-to-top-btn");
+        window.addEventListener("scroll", () => {
+          if (window.scrollY > 300) {
+            backToTopBtn.classList.add("show");
+          } else {
+            backToTopBtn.classList.remove("show");
+          }
+        });
+
+        // === BAGIAN 2: KODE BARU UNTUK FITUR YANG ANDA MINTA ===
+
+        // ✨ 7. KODE BARU: Animasi Background Bentuk (Shapes) ✨
+        const shapeCanvas = document.getElementById("shape-canvas");
+        const shapeCtx = shapeCanvas.getContext("2d");
+        let particlesArray;
+
+        shapeCanvas.width = window.innerWidth;
+        shapeCanvas.height = window.innerHeight;
+
+        class Particle {
+          constructor(x, y, directionX, directionY, size, color) {
+            this.x = x;
+            this.y = y;
+            this.directionX = directionX;
+            this.directionY = directionY;
+            this.size = size;
+            this.color = color;
+          }
+          draw() {
+            shapeCtx.beginPath();
+            shapeCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+            shapeCtx.fillStyle = this.color;
+            shapeCtx.fill();
+          }
+          update() {
+            if (this.x > shapeCanvas.width || this.x < 0) {
+              this.directionX = -this.directionX;
+            }
+            if (this.y > shapeCanvas.height || this.y < 0) {
+              this.directionY = -this.directionY;
+            }
+            this.x += this.directionX;
+            this.y += this.directionY;
+            this.draw();
+          }
+        }
+
+        function initShapes() {
+          particlesArray = [];
+          let numberOfParticles =
+            (shapeCanvas.height * shapeCanvas.width) / 25000;
+          for (let i = 0; i < numberOfParticles; i++) {
+            let size = Math.random() * 2 + 1;
+            let x =
+              Math.random() * (innerWidth - size * 2 - size * 2) + size * 2;
+            let y =
+              Math.random() * (innerHeight - size * 2 - size * 2) + size * 2;
+            let directionX = Math.random() * 0.4 - 0.2;
+            let directionY = Math.random() * 0.4 - 0.2;
+            let color = "rgba(255, 105, 180, 0.15)"; // Warna pink transparan
+            particlesArray.push(
+              new Particle(x, y, directionX, directionY, size, color)
+            );
+          }
+        }
+
+        function animateShapes() {
+          requestAnimationFrame(animateShapes);
+          shapeCtx.clearRect(0, 0, innerWidth, innerHeight);
+          for (let i = 0; i < particlesArray.length; i++) {
+            particlesArray[i].update();
+          }
+        }
+
+        initShapes();
+        animateShapes();
+
+        window.addEventListener("resize", () => {
+          shapeCanvas.width = innerWidth;
+          shapeCanvas.height = innerHeight;
+          initShapes();
+        });
+
+        // ✨ 8. KODE BARU: Logika Perubahan Warna Background saat Scroll ✨
+        const sectionsWithBg = document.querySelectorAll("[data-bg-color]");
+        const defaultBgColor = "#121212"; // Warna background default dari CSS
+        const defaultTextColor = "#f0f0f0"; // Warna teks default
+
+        let lastActiveSection = null;
+
+        const bgObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                lastActiveSection = entry.target;
+                const newBgColor = entry.target.dataset.bgColor;
+                const newTextColor =
+                  entry.target.dataset.textColor || defaultTextColor;
+                document.body.style.backgroundColor = newBgColor;
+                document.body.style.color = newTextColor;
+              }
+            });
+
+            // Fallback: jika tidak ada yang intersecting, gunakan warna dari section terakhir yang aktif atau default
+            const anyIntersecting = entries.some((e) => e.isIntersecting);
+            if (
+              !anyIntersecting &&
+              window.scrollY < document.getElementById("portfolio").offsetTop
+            ) {
+              document.body.style.backgroundColor = defaultBgColor;
+              document.body.style.color = defaultTextColor;
+            }
+          },
+          {
+            rootMargin: "-40% 0px -60% 0px", // Trigger saat elemen berada di antara 40% dan 60% tinggi viewport
+          }
+        );
+
+        sectionsWithBg.forEach((section) => bgObserver.observe(section));
+      });
+    </script>
+  </body>
+</html>
